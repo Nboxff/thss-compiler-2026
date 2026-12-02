@@ -1,0 +1,79 @@
+# BagelCompiler clang-format configuration
+# Based on LLVM style — matches the existing codebase (2-space indent,
+# right-aligned pointer, K&R braces, column limit 80).
+
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++17
+
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+ColumnLimit: 80
+
+# Pointer / reference: `Type *p`, `Foo &r` — matches `Type *type` in headers.
+PointerAlignment: Right
+ReferenceAlignment: Right
+DerivePointerAlignment: false
+
+# Braces: K&R-ish, attach to control statements / function decls.
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+
+# Function signatures.
+AlwaysBreakTemplateDeclarations: Yes
+AllowAllParametersOfDeclarationOnNextLine: true
+BinPackParameters: true
+BinPackArguments: true
+
+# Constructor initializer / inheritance lists: keep on one line when possible.
+ConstructorInitializerIndentWidth: 4
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+BreakConstructorInitializers: BeforeColon
+
+# Includes — keep main module include first, then 3rd-party, then std.
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+IncludeCategories:
+  - Regex:           '^"[^/]+\.h"$'
+    Priority:        1
+  - Regex:           '^"(antlr4-runtime|SysY)'
+    Priority:        2
+  - Regex:           '^<.*\.h>$'
+    Priority:        3
+  - Regex:           '^<.*>$'
+    Priority:        4
+
+# Spacing.
+SpaceAfterCStyleCast: false
+SpaceAfterTemplateKeyword: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInAngles: false
+SpacesInCStyleCastParentheses: false
+SpacesInContainerLiterals: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesBeforeTrailingComments: 1
+
+# Line wrapping.
+ContinuationIndentWidth: 4
+IndentCaseLabels: false
+NamespaceIndentation: None
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+
+# Misc.
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignTrailingComments: true
+Cpp11BracedListStyle: true
+ReflowComments: true
+FixNamespaceComments: true
+SortUsingDeclarations: true
